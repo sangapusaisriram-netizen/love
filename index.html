@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe5ef">
+  <meta name="description" content="A birthday surprise made with love for Bangaram.">
+  <title>A birthday surprise for Bangaram</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-hearts" id="background-hearts" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <button id="back-button" class="back-button" type="button" hidden>← Back</button>
+
+  <main>
+    <section class="page page--active" id="lock-page" aria-labelledby="lock-title">
+      <div class="card lock-card">
+        <div class="lock-icon" aria-hidden="true">🔒<span>♥</span></div>
+        <p class="eyebrow">A little surprise, made with love</p>
+        <h1 id="lock-title">Enter your Date of Birth to open your surprise, Bangaram</h1>
+        <form id="birthday-form">
+          <label class="sr-only" for="birthday-input">Your date of birth</label>
+          <input id="birthday-input" type="date" required autocomplete="bday" aria-describedby="lock-message">
+          <button class="button" type="submit">Unlock my surprise <span aria-hidden="true">♡</span></button>
+        </form>
+        <p id="lock-message" class="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="page" id="home-page" aria-labelledby="home-title" hidden>
+      <div class="balloon-layer" id="balloon-layer" aria-hidden="true"></div>
+      <div class="card home-card" id="gift-scene">
+        <p class="eyebrow">Today is all about you</p>
+        <h2 class="handwritten birthday-heading" id="home-title">Happy Birthday, Bangaram! <span class="sparkle" aria-hidden="true">✨</span></h2>
+        <p class="intro-wish">Wishing you a day as lovely, bright, and wonderful as you are. You deserve all the happiness in the world. 💗</p>
+        <button id="gift-button" class="gift-button" type="button" aria-label="Tap the gift to open it">
+          <span class="gift" aria-hidden="true"><span class="gift-lid"></span><span class="gift-bow"></span><span class="gift-box"><span class="gift-ribbon"></span></span></span>
+          <span class="gift-prompt">Tap the gift</span>
+        </button>
+      </div>
+      <div class="countdown-display" id="countdown-display" aria-live="polite" hidden></div>
+      <div class="card birthday-reveal" id="birthday-reveal" hidden aria-live="polite">
+        <p class="eyebrow">A wish, just for you</p>
+        <h2 class="handwritten glowing-birthday">Happy Birthday to you Bangaram</h2>
+        <p class="intro-wish">May every little wish in your heart find its way to you. 🎂</p>
+        <button class="button" id="letter-button" type="button">Open my letter <span aria-hidden="true">💌</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="letter-page" aria-labelledby="letter-heading" hidden>
+      <div class="card letter-card">
+        <p class="eyebrow">A little piece of my heart</p>
+        <h2 class="handwritten" id="letter-heading">For you, Bangaram</h2>
+        <button id="envelope-button" class="envelope-button" type="button" aria-label="Tap to open the letter">
+          <span class="envelope" aria-hidden="true"><span class="envelope-flap"></span><span class="envelope-heart">♥</span></span>
+          <span class="envelope-prompt">Tap to open</span>
+        </button>
+        <article class="letter-paper" id="letter-paper" hidden aria-live="polite">
+          <h3>My dearest Bangaram,</h3>
+          <div id="letter-lines" class="letter-lines"></div>
+          <p class="letter-signoff">With all my love, always <span aria-hidden="true">♥</span></p>
+          <button class="button" id="memories-button" type="button" hidden>See our memories <span aria-hidden="true">📸</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="memories-page" aria-labelledby="memories-title" hidden>
+      <div class="gallery" id="gallery">
+        <p class="eyebrow">The little moments that mean everything</p>
+        <h2 class="handwritten" id="memories-title">Our memories, Bangaram</h2>
+        <div class="photo-frame" id="photo-frame">
+          <img id="memory-image" alt="" hidden>
+          <video id="memory-video" controls playsinline preload="metadata" hidden>
+            <source id="memory-video-source" src="./videos/memory.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+          <button id="video-play-button" class="video-play-button button" type="button" hidden>Play video ▶</button>
+          <p id="media-fallback" class="media-fallback" hidden aria-live="polite">This memory could not be loaded.</p>
+        </div>
+        <p id="memory-caption" class="memory-caption" aria-live="polite"></p>
+        <div class="gallery-controls">
+          <button class="arrow-button" id="previous-button" type="button" aria-label="Previous memory">‹</button>
+          <div id="gallery-dots" class="gallery-dots" aria-label="Choose a memory"></div>
+          <button class="arrow-button" id="next-button" type="button" aria-label="Next memory">›</button>
+        </div>
+        <p class="swipe-hint">Swipe or use the arrows to explore</p>
+      </div>
+      <div class="card final-message" id="final-message" hidden>
+        <div class="final-heart" aria-hidden="true">♥</div>
+        <p class="eyebrow">And always...</p>
+        <h2 class="handwritten">I love you, Bangaram. Happy Birthday!</h2>
+      </div>
+    </section>
+  </main>
+
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Play Music" aria-pressed="false">
+    <span id="music-heart" aria-hidden="true">▶</span>
+    <span id="music-status">Play Music</span>
+  </button>
+  <audio id="background-music" loop preload="none">
+    <source src="./audio/song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
